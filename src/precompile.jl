@@ -1,4 +1,4 @@
-# Precompilation: worload to reduce time-to-first-execution (TTFX)
+# Precompilation workload to reduce time-to-first-execution (TTFX)
 
 @setup_workload begin
     rng = Xoshiro(12)
