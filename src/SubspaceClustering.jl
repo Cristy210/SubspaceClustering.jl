@@ -13,6 +13,7 @@ using ProgressLogging: @logprogress, @withprogress
 using Random: AbstractRNG, default_rng, randn!
 using SparseArrays: sparse
 using Statistics: mean
+using PrecompileTools: @setup_workload, @compile_workload
 
 # Exports
 export KASResult, kas, KSSResult, kss, TSCResult, tsc
@@ -21,6 +22,9 @@ export KASResult, kas, KSSResult, kss, TSCResult, tsc
 # Utility functions/macros
 include("utils/randsubspace.jl")
 include("utils/progresslogging.jl")
+
+# Precompilation
+include("precompile.jl")
 
 # Algorithms
 include("algorithms/kss.jl")
