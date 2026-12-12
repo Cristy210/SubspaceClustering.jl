@@ -12,7 +12,7 @@
         with_logger(NullLogger()) do
             kss(X, d; rng)
             kas(X, d; rng)
-            tsc(X, length(d); rng)
+            return tsc(X, length(d); rng)
         end
     end
 end
