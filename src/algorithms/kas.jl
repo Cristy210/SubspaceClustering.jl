@@ -206,12 +206,14 @@ and return this vector of assignments.
 See also [`kas_assign_clusters`](@ref), [`kas`](@ref).
 """
 function kas_assign_clusters!(c, U, b, X)
-    for (i, xi) in pairs(eachcol(X))
-        c[i] = argmin(
-            sum(abs2, (xi - b[k])) - sum(abs2, U[k]' * (xi - b[k])) for k in eachindex(U)
-        )
-    end
-    return c
+    N = size(X, 2)
+    T = promote_type(eltype(X), eltype((first(U))))
+
+    # Buffers
+    Zbuf = Matrix{T}(undef, maximum(size.(U, 2)), N)
+    bx = Vector{T}(undef, N)
+    best = fill(typemax(T), N)
+    
 end
 
 """
